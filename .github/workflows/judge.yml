@@ -1,0 +1,24 @@
+name: Java Online Judge
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+
+jobs:
+  judge:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout Repository
+        uses: actions/checkout@v5
+
+      - name: Show Java Version
+        run: java -version
+
+      - name: Compile and Run Tests
+        run: python3 checker.py
